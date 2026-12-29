@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.huiying.aiyufarm"
+    android:versionCode="35"
+    android:versionName="1.17.1">
+
+    <uses-sdk
+        android:minSdkVersion="30"
+        android:targetSdkVersion="34" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:usesCleartextTraffic="true">
+
+        <!-- 爱语陪玩手柄的「游戏包」：手柄按这个 action 发现并启动游戏，连接设置在启动时通过 Intent extras 传入 -->
+        <activity
+            android:name=".FarmActivity"
+            android:exported="true"
+            android:label="像素小农场"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="com.huiying.aiyugamepad.GAME_PACK" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.huiying.aiyugamepad.pack.name"
+                android:value="像素小农场" />
+            <meta-data
+                android:name="com.huiying.aiyugamepad.pack.desc"
+                android:value="像素小农场（横屏）v1.17.1：秋千动画重做——木架固定不动，只有绳索、座板和坐在上面的人绕顶梁自然左右摆动（不再整座秋千乱歪）；清晨鱼肚白只在 6:00–7:00 出现，6:00–6:30 最明显、6:30–7:00 渐退，7:00 之后恢复正常的白天亮光；并完整保留 v1.17.0 全部内容（花店/五种花/花束/秋千/路灯修复等）" />
+            <meta-data
+                android:name="com.huiying.aiyugamepad.pack.author"
+                android:value="爱语陪玩手柄" />
+        </activity>
+    </application>
+</manifest>
